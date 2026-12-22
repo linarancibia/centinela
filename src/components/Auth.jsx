@@ -65,18 +65,43 @@ export default function Auth() {
 
   return (
     <main className="auth-container">
-      <section className="card">
-        <h1>Centinela</h1>
-        <p>Plataforma de reporte y análisis de ciberincidentes</p>
+      <section className="card auth-card">
+        <div className="auth-brand">
+          <div className="auth-logo">
+            <span>C</span>
+          </div>
 
-        <h2>
-          {modo === 'login' ? 'Iniciar sesión' : 'Registrar organismo'}
-        </h2>
+          <h1>Centinela</h1>
+          <p>
+            Plataforma de reporte y análisis de ciberincidentes
+          </p>
+        </div>
+
+        <div className="auth-heading">
+          <span className="auth-overline">
+            CENTRO DE OPERACIONES
+          </span>
+
+          <h2>
+            {modo === 'login'
+              ? 'Iniciar sesión'
+              : 'Registrar organismo'}
+          </h2>
+
+          <p className="muted">
+            {modo === 'login'
+              ? 'Ingresá tus credenciales para continuar.'
+              : 'Completá los datos para registrar tu organismo.'}
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit}>
           {modo === 'registro' && (
-            <div>
-              <label htmlFor="organismo">Nombre del organismo</label>
+            <div className="form-group">
+              <label htmlFor="organismo">
+                Nombre del organismo
+              </label>
+
               <input
                 className="campo"
                 id="organismo"
@@ -84,13 +109,17 @@ export default function Auth() {
                 placeholder="Ej: Municipalidad de Rosario"
                 value={organismo}
                 onChange={(e) => setOrganismo(e.target.value)}
+                autoComplete="organization"
                 required
               />
             </div>
           )}
 
-          <div>
-            <label htmlFor="email">Correo electrónico</label>
+          <div className="form-group">
+            <label htmlFor="email">
+              Correo electrónico
+            </label>
+
             <input
               className="campo"
               id="email"
@@ -98,12 +127,16 @@ export default function Auth() {
               placeholder="organismo@ejemplo.gob.ar"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
               required
             />
           </div>
 
-          <div>
-            <label htmlFor="password">Contraseña</label>
+          <div className="form-group">
+            <label htmlFor="password">
+              Contraseña
+            </label>
+
             <input
               className="campo"
               id="password"
@@ -111,15 +144,33 @@ export default function Auth() {
               placeholder="Contraseña"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              autoComplete={
+                modo === 'login'
+                  ? 'current-password'
+                  : 'new-password'
+              }
               minLength={6}
               required
             />
           </div>
 
-          {error && <div className="alerta">{error}</div>}
-          {mensaje && <div className="alerta">{mensaje}</div>}
+          {error && (
+            <div className="alerta error" role="alert">
+              <strong>Error:</strong> {error}
+            </div>
+          )}
 
-          <button className="btn" type="submit" disabled={cargando}>
+          {mensaje && (
+            <div className="alerta exito" role="status">
+              {mensaje}
+            </div>
+          )}
+
+          <button
+            className="btn btn-block"
+            type="submit"
+            disabled={cargando}
+          >
             {cargando
               ? 'Procesando...'
               : modo === 'login'
@@ -128,22 +179,25 @@ export default function Auth() {
           </button>
         </form>
 
-        <p>
-          {modo === 'login'
-            ? '¿Todavía no tenés una cuenta?'
-            : '¿Ya tenés una cuenta?'}
-        </p>
+        <div className="auth-footer">
+          <p className="muted">
+            {modo === 'login'
+              ? '¿Todavía no tenés una cuenta?'
+              : '¿Ya tenés una cuenta?'}
+          </p>
 
-        <button
-          className="btn"
-          type="button"
-          onClick={cambiarModo}
-          disabled={cargando}
-        >
-          {modo === 'login' ? 'Registrarse' : 'Volver al ingreso'}
-        </button>
+          <button
+            className="btn btn-ghost btn-block"
+            type="button"
+            onClick={cambiarModo}
+            disabled={cargando}
+          >
+            {modo === 'login'
+              ? 'Registrarse'
+              : 'Volver al ingreso'}
+          </button>
+        </div>
       </section>
     </main>
   );
 }
-

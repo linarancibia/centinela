@@ -97,8 +97,17 @@ export default function App() {
 
   if (cargando) {
     return (
-      <main className="container">
-        <p>Cargando Centinela...</p>
+      <main className="auth-container">
+        <section className="card auth-card">
+          <div className="auth-brand">
+            <span className="auth-logo">C</span>
+            <span className="auth-overline">CENTRO DE OPERACIONES</span>
+          </div>
+
+          <h1 className="auth-heading">Centinela</h1>
+          <p className="muted">Iniciando entorno seguro...</p>
+          <div className="loading-indicator" aria-label="Cargando" />
+        </section>
       </main>
     );
   }
@@ -110,27 +119,44 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        <div>
-          <h1>Centinela</h1>
-          <p>
-            {perfil?.organismo || 'Organismo'} ·{' '}
-            {perfil?.rol === 'analista' ? 'Analista' : 'Reportante'}
-          </p>
+        <div className="header-brand">
+          <span className="header-logo">C</span>
+          <div className="header-info">
+            <h1>Centinela</h1>
+            <p>Centro de operaciones de ciberseguridad</p>
+          </div>
         </div>
 
-        <button className="btn" onClick={cerrarSesion}>
-          Cerrar sesión
-        </button>
+        <div className="header-actions">
+          <div className="header-user">
+            <span className="status-dot" />
+            <div>
+              <strong>{perfil?.organismo || 'Organismo'}</strong>
+              <span>
+                {perfil?.rol === 'analista' ? 'Analista' : 'Reportante'}
+              </span>
+            </div>
+          </div>
+
+          <button className="btn btn-ghost" onClick={cerrarSesion}>
+            Cerrar sesión
+          </button>
+        </div>
       </header>
 
-      {error && <div className="alerta">{error}</div>}
+      <main className="container">
+        {error && (
+          <div className="alerta error" role="alert">
+            {error}
+          </div>
+        )}
 
-      {perfil?.rol === 'analista' ? (
-        <PanelAnalista />
-      ) : (
-        <FormularioReporte />
-      )}
+        {perfil?.rol === 'analista' ? (
+          <PanelAnalista />
+        ) : (
+          <FormularioReporte />
+        )}
+      </main>
     </div>
   );
 }
-

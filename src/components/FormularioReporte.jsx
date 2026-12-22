@@ -24,54 +24,6 @@ const ESTADOS = {
   cerrado: "Cerrado",
 };
 
-const styles = {
-  container: {
-    maxWidth: "850px",
-    margin: "30px auto",
-    padding: "24px",
-    color: "var(--text, #e5e7eb)",
-  },
-  card: {
-    background: "var(--card, #1e293b)",
-    border: "1px solid #334155",
-    borderRadius: "12px",
-    padding: "24px",
-    marginBottom: "24px",
-  },
-  label: {
-    display: "block",
-    marginBottom: "8px",
-    fontWeight: "600",
-    fontSize: "14px",
-  },
-  input: {
-    width: "100%",
-    boxSizing: "border-box",
-    padding: "12px",
-    borderRadius: "7px",
-    border: "1px solid #475569",
-    background: "var(--input-bg, #0f172a)",
-    color: "var(--text, #f8fafc)",
-    marginBottom: "18px",
-    fontSize: "14px",
-  },
-  button: {
-    padding: "12px 20px",
-    background: "#2563eb",
-    color: "#fff",
-    border: "none",
-    borderRadius: "7px",
-    cursor: "pointer",
-    fontWeight: "600",
-  },
-  message: {
-    padding: "13px",
-    borderRadius: "7px",
-    marginBottom: "18px",
-    fontSize: "14px",
-  },
-};
-
 export default function FormularioReporte() {
   const [form, setForm] = useState({
     tipo: "",
@@ -121,9 +73,7 @@ export default function FormularioReporte() {
     try {
       const { data, error } = await supabase
         .from("reportes")
-        .select(
-          "id, tipo, prioridad, estado, created_at"
-        )
+        .select("id, tipo, prioridad, estado, created_at")
         .eq("user_id", userId)
         .order("created_at", { ascending: false });
 
@@ -225,44 +175,33 @@ export default function FormularioReporte() {
   }
 
   return (
-    <main style={styles.container}>
-      <h2>Reportar ciberincidente</h2>
-
-      <p style={{ color: "#94a3b8", marginBottom: "24px" }}>
-        Completá el formulario para registrar un incidente
-        de seguridad informática.
-      </p>
+    <main className="container">
+      <div className="section-header">
+        <div>
+          <h2>Reportar ciberincidente</h2>
+          <p className="muted">
+            Completá el formulario para registrar un incidente
+            de seguridad informática.
+          </p>
+        </div>
+      </div>
 
       {/* ERRORES */}
       {error && (
-        <div
-          role="alert"
-          style={{
-            ...styles.message,
-            background: "#7f1d1d",
-            color: "#fecaca",
-            border: "1px solid #ef4444",
-          }}
-        >
+        <div className="alerta error" role="alert">
           <strong>Error:</strong> {error}
         </div>
       )}
 
       {/* CONFIRMACIÓN */}
       {exito && (
-        <div
-          role="status"
-          style={{
-            ...styles.message,
-            background: "#14532d",
-            color: "#bbf7d0",
-            border: "1px solid #22c55e",
-          }}
-        >
+        <div className="alerta exito" role="status">
           <strong>¡Reporte enviado correctamente!</strong>
+
           <p>
             Tu incidente fue registrado en Centinela.
           </p>
+
           <p>
             Prioridad asignada por el sistema:{" "}
             <strong>
@@ -271,93 +210,91 @@ export default function FormularioReporte() {
                 "Pendiente de clasificación"}
             </strong>
           </p>
+
           <small>ID: {exito.id}</small>
         </div>
       )}
 
       {/* FORMULARIO */}
-      <section style={styles.card}>
-        <h3>Información del incidente</h3>
+      <section className="card">
+        <h3 className="card-title">Información del incidente</h3>
 
         <form onSubmit={enviarReporte}>
-          <label style={styles.label} htmlFor="tipo">
-            Tipo de incidente *
-          </label>
+          <div className="form-group">
+            <label htmlFor="tipo">
+              Tipo de incidente *
+            </label>
 
-          <select
-            id="tipo"
-            name="tipo"
-            value={form.tipo}
-            onChange={actualizarCampo}
-            required
-            style={styles.input}
-          >
-            <option value="">Seleccionar tipo...</option>
-
-            {TIPOS.map((tipo) => (
-              <option key={tipo.value} value={tipo.value}>
-                {tipo.label}
-              </option>
-            ))}
-          </select>
-
-          <label style={styles.label} htmlFor="sistema_afectado">
-            Sistema afectado
-          </label>
-
-          <input
-            id="sistema_afectado"
-            name="sistema_afectado"
-            type="text"
-            value={form.sistema_afectado}
-            onChange={actualizarCampo}
-            placeholder="Ej: Servidor, correo institucional, red..."
-            style={styles.input}
-          />
-
-          <label style={styles.label} htmlFor="descripcion">
-            Descripción del incidente *
-          </label>
-
-          <textarea
-            id="descripcion"
-            name="descripcion"
-            value={form.descripcion}
-            onChange={actualizarCampo}
-            required
-            rows={5}
-            placeholder="Describí qué sucedió, cómo lo detectaste y qué consecuencias observaste..."
-            style={{
-              ...styles.input,
-              resize: "vertical",
-              minHeight: "120px",
-            }}
-          />
-
-          <label style={styles.label} htmlFor="indicador">
-            Remitente o dominio sospechoso
-          </label>
-
-          <input
-            id="indicador"
-            name="indicador"
-            type="text"
-            value={form.indicador}
-            onChange={actualizarCampo}
-            placeholder="Ej: usuario@dominio.com o dominio-sospechoso.com"
-            style={styles.input}
-          />
-
-          <div style={{ marginBottom: "18px" }}>
-            <label
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                marginBottom: "15px",
-                cursor: "pointer",
-              }}
+            <select
+              id="tipo"
+              name="tipo"
+              className="campo"
+              value={form.tipo}
+              onChange={actualizarCampo}
+              required
             >
+              <option value="">Seleccionar tipo...</option>
+
+              {TIPOS.map((tipo) => (
+                <option key={tipo.value} value={tipo.value}>
+                  {tipo.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="sistema_afectado">
+              Sistema afectado
+            </label>
+
+            <input
+              id="sistema_afectado"
+              name="sistema_afectado"
+              type="text"
+              className="campo"
+              value={form.sistema_afectado}
+              onChange={actualizarCampo}
+              placeholder="Ej: Servidor, correo institucional, red..."
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="descripcion">
+              Descripción del incidente *
+            </label>
+
+            <textarea
+              id="descripcion"
+              name="descripcion"
+              className="campo"
+              value={form.descripcion}
+              onChange={actualizarCampo}
+              required
+              rows={5}
+              placeholder="Describí qué sucedió, cómo lo detectaste y qué consecuencias observaste..."
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="indicador">
+              Remitente o dominio sospechoso
+            </label>
+
+            <input
+              id="indicador"
+              name="indicador"
+              type="text"
+              className="campo"
+              value={form.indicador}
+              onChange={actualizarCampo}
+              autoComplete="off"
+              placeholder="Ej: pagos-falsos.com"
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="check">
               <input
                 type="checkbox"
                 name="datos_personales"
@@ -367,14 +304,7 @@ export default function FormularioReporte() {
               ¿El incidente involucra datos personales?
             </label>
 
-            <label
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                cursor: "pointer",
-              }}
-            >
+            <label className="check">
               <input
                 type="checkbox"
                 name="servicio_caido"
@@ -385,55 +315,40 @@ export default function FormularioReporte() {
             </label>
           </div>
 
-          <button
-            type="submit"
-            disabled={cargando || !usuario}
-            style={{
-              ...styles.button,
-              width: "100%",
-              opacity: cargando || !usuario ? 0.6 : 1,
-            }}
-          >
-            {cargando ? "Enviando reporte..." : "Enviar reporte"}
-          </button>
+          <div className="form-actions">
+            <button
+              type="submit"
+              className="btn btn-block"
+              disabled={cargando || !usuario}
+            >
+              {cargando ? "Enviando reporte..." : "Enviar reporte"}
+            </button>
+          </div>
         </form>
       </section>
 
       {/* HISTORIAL */}
-      <section style={styles.card}>
-        <h3>Mis reportes</h3>
+      <section className="card">
+        <h3 className="card-title">Mis reportes</h3>
 
-        <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+        <p className="muted">
           Historial de incidentes registrados por tu usuario.
         </p>
 
         {cargandoReportes ? (
-          <p>Cargando reportes...</p>
+          <p className="muted">Cargando reportes...</p>
         ) : reportes.length === 0 ? (
-          <p style={{ color: "#94a3b8" }}>
+          <p className="empty-state">
             Todavía no registraste ningún incidente.
           </p>
         ) : (
-          <div style={{ overflowX: "auto" }}>
-            <table
-              style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                fontSize: "14px",
-                textAlign: "left",
-              }}
-            >
+          <div className="tabla-wrap">
+            <table className="tabla">
               <thead>
                 <tr>
                   {["Fecha", "Tipo", "Prioridad", "Estado"].map(
                     (titulo) => (
-                      <th
-                        key={titulo}
-                        style={{
-                          padding: "12px 8px",
-                          borderBottom: "1px solid #475569",
-                        }}
-                      >
+                      <th key={titulo}>
                         {titulo}
                       </th>
                     )
@@ -444,47 +359,38 @@ export default function FormularioReporte() {
               <tbody>
                 {reportes.map((reporte) => (
                   <tr key={reporte.id}>
-                    <td
-                      style={{
-                        padding: "12px 8px",
-                        borderBottom: "1px solid #334155",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
+                    <td>
                       {fechaFormato(reporte.created_at)}
                     </td>
 
-                    <td
-                      style={{
-                        padding: "12px 8px",
-                        borderBottom: "1px solid #334155",
-                      }}
-                    >
+                    <td>
                       {TIPOS.find(
                         (t) => t.value === reporte.tipo
                       )?.label || reporte.tipo}
                     </td>
 
-                    <td
-                      style={{
-                        padding: "12px 8px",
-                        borderBottom: "1px solid #334155",
-                      }}
-                    >
-                      {PRIORIDADES[reporte.prioridad] ||
-                        reporte.prioridad ||
-                        "Sin asignar"}
+                    <td>
+                      <span
+                        className={`badge ${
+                          reporte.prioridad
+                            ? reporte.prioridad
+                            : ""
+                        }`}
+                      >
+                        {PRIORIDADES[reporte.prioridad] ||
+                          reporte.prioridad ||
+                          "Sin asignar"}
+                      </span>
                     </td>
 
-                    <td
-                      style={{
-                        padding: "12px 8px",
-                        borderBottom: "1px solid #334155",
-                      }}
-                    >
-                      {ESTADOS[reporte.estado] ||
-                        reporte.estado ||
-                        "Sin estado"}
+                    <td>
+                      <span
+                        className={`badge estado-${reporte.estado || ""}`}
+                      >
+                        {ESTADOS[reporte.estado] ||
+                          reporte.estado ||
+                          "Sin estado"}
+                      </span>
                     </td>
                   </tr>
                 ))}

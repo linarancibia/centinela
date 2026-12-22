@@ -1,5 +1,4 @@
 
-
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
 
@@ -187,106 +186,107 @@ export default function PanelAnalista() {
 
   return (
     <main className="container">
+      {/* ENCABEZADO Y KPIs */}
       <section className="card">
-        <h2>Centro de operaciones</h2>
-        <p>
-          Monitoreo, análisis y gestión de ciberincidentes
-          reportados por los organismos.
-        </p>
-
-        <div
-          style={{
-            display: "flex",
-            gap: "12px",
-            flexWrap: "wrap",
-            marginTop: "20px",
-          }}
-        >
-          <div className="card">
-            <strong>Total de incidentes</strong>
-            <h2>{reportes.length}</h2>
+        <div className="section-header">
+          <div>
+            <h2>Centro de operaciones</h2>
+            <p className="muted">
+              Monitoreo, análisis y gestión de ciberincidentes
+              reportados por los organismos.
+            </p>
           </div>
+        </div>
 
-          <div className="card">
-            <strong>Incidentes críticos</strong>
-            <h2>{totalCriticos}</h2>
-          </div>
+        <div className="kpis">
+          <article className="kpi">
+            <span className="kpi-label">Total de incidentes</span>
+            <strong className="kpi-value">{reportes.length}</strong>
+            <span className="kpi-detail">Reportes registrados</span>
+          </article>
 
-          <div className="card">
-            <strong>Incidentes abiertos</strong>
-            <h2>{totalAbiertos}</h2>
-          </div>
+          <article className="kpi">
+            <span className="kpi-label">Incidentes críticos</span>
+            <strong className="kpi-value critica-text">
+              {totalCriticos}
+            </strong>
+            <span className="kpi-detail">Prioridad crítica</span>
+          </article>
+
+          <article className="kpi">
+            <span className="kpi-label">Incidentes abiertos</span>
+            <strong className="kpi-value">{totalAbiertos}</strong>
+            <span className="kpi-detail">Pendientes de resolución</span>
+          </article>
         </div>
       </section>
 
       {/* ERRORES Y CONFIRMACIONES */}
       {error && (
-        <div className="alerta" role="alert">
+        <div className="alerta error" role="alert">
           <strong>Error:</strong> {error}
         </div>
       )}
 
       {mensaje && (
-        <div className="alerta" role="status">
+        <div className="alerta exito" role="status">
           {mensaje}
         </div>
       )}
 
       {/* ALERTAS DE CAMPAÑAS */}
       <section className="card">
-        <h2>Alertas de campañas detectadas</h2>
+        <div className="section-header">
+          <div>
+            <h2 className="card-title">
+              Alertas de campañas detectadas
+            </h2>
+            <p className="muted">
+              Indicadores reportados por múltiples organismos.
+            </p>
+          </div>
 
-        <p>
-          Indicadores reportados por múltiples organismos.
-        </p>
+          <span className="badge critica">
+            {campanas.length} detectadas
+          </span>
+        </div>
 
         {cargando ? (
-          <p>Cargando campañas...</p>
+          <p className="muted">Cargando campañas...</p>
         ) : campanas.length === 0 ? (
-          <p>
+          <p className="empty-state">
             No se detectaron campañas compartidas entre organismos.
           </p>
         ) : (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-              gap: "15px",
-              marginTop: "20px",
-            }}
-          >
+          <div className="campanas-grid">
             {campanas.map((campana, index) => (
               <article
-                className="card"
+                className="campana"
                 key={`${campana.indicador}-${index}`}
-                style={{
-                  border: "1px solid #dc2626",
-                  background: "rgba(127, 29, 29, 0.12)",
-                }}
               >
                 <span className="badge critica">
                   Campaña detectada
                 </span>
 
-                <h3 style={{ overflowWrap: "anywhere" }}>
+                <h3 className="campana-indicador">
                   {campana.indicador}
                 </h3>
 
-                <p>
-                  <strong>
-                    {campana.reportes}
-                  </strong>{" "}
-                  reportes relacionados
-                </p>
+                <div className="campana-metricas">
+                  <p>
+                    <strong>{campana.reportes}</strong>
+                    <span> reportes relacionados</span>
+                  </p>
 
-                <p>
-                  <strong>
-                    {cantidadOrganismos(campana.organismos)}
-                  </strong>{" "}
-                  organismos involucrados
-                </p>
+                  <p>
+                    <strong>
+                      {cantidadOrganismos(campana.organismos)}
+                    </strong>
+                    <span> organismos involucrados</span>
+                  </p>
+                </div>
 
-                <small>
+                <small className="muted">
                   Último reporte: {fechaFormato(campana.ultimo)}
                 </small>
               </article>
@@ -297,45 +297,32 @@ export default function PanelAnalista() {
 
       {/* TABLA DE INCIDENTES */}
       <section className="card">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "12px",
-          }}
-        >
+        <div className="section-header">
           <div>
-            <h2>Gestión de incidentes</h2>
-            <p>
+            <h2 className="card-title">Gestión de incidentes</h2>
+            <p className="muted">
               Todos los reportes recibidos, ordenados por prioridad.
             </p>
           </div>
 
           <button
-            className="btn"
+            className="btn btn-ghost"
             onClick={cargarDatos}
             disabled={cargando}
           >
-            Actualizar
+            {cargando ? "Actualizando..." : "Actualizar"}
           </button>
         </div>
 
         {cargando ? (
-          <p>Cargando incidentes...</p>
+          <p className="muted">Cargando incidentes...</p>
         ) : reportes.length === 0 ? (
-          <p>Todavía no hay incidentes registrados.</p>
+          <p className="empty-state">
+            Todavía no hay incidentes registrados.
+          </p>
         ) : (
-          <div style={{ overflowX: "auto", marginTop: "20px" }}>
-            <table
-              style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                textAlign: "left",
-                fontSize: "14px",
-              }}
-            >
+          <div className="tabla-wrap">
+            <table className="tabla">
               <thead>
                 <tr>
                   {[
@@ -347,14 +334,7 @@ export default function PanelAnalista() {
                     "Prioridad",
                     "Estado",
                   ].map((titulo) => (
-                    <th
-                      key={titulo}
-                      style={{
-                        padding: "12px",
-                        borderBottom: "2px solid #475569",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
+                    <th key={titulo}>
                       {titulo}
                     </th>
                   ))}
@@ -364,39 +344,27 @@ export default function PanelAnalista() {
               <tbody>
                 {reportes.map((reporte) => (
                   <tr key={reporte.id}>
-                    <td style={{ padding: "12px" }}>
+                    <td className="celda-fecha">
                       {fechaFormato(reporte.created_at)}
                     </td>
 
-                    <td style={{ padding: "12px" }}>
+                    <td>
                       {reporte.organismo || "Sin organismo"}
                     </td>
 
-                    <td style={{ padding: "12px" }}>
+                    <td>
                       {TIPOS[reporte.tipo] || reporte.tipo}
                     </td>
 
-                    <td
-                      style={{
-                        padding: "12px",
-                        minWidth: "220px",
-                        maxWidth: "320px",
-                        overflowWrap: "anywhere",
-                      }}
-                    >
+                    <td className="celda-descripcion">
                       {reporte.descripcion}
                     </td>
 
-                    <td
-                      style={{
-                        padding: "12px",
-                        overflowWrap: "anywhere",
-                      }}
-                    >
+                    <td className="celda-indicador">
                       {reporte.indicador || "Sin indicador"}
                     </td>
 
-                    <td style={{ padding: "12px" }}>
+                    <td>
                       <span
                         className={`badge ${
                           reporte.prioridad || "baja"
@@ -408,7 +376,7 @@ export default function PanelAnalista() {
                       </span>
                     </td>
 
-                    <td style={{ padding: "12px" }}>
+                    <td className="celda-estado">
                       <select
                         className="campo"
                         value={reporte.estado || "nuevo"}
@@ -431,7 +399,9 @@ export default function PanelAnalista() {
                       </select>
 
                       {actualizando === reporte.id && (
-                        <small>Guardando...</small>
+                        <small className="muted">
+                          Guardando...
+                        </small>
                       )}
                     </td>
                   </tr>
@@ -444,5 +414,3 @@ export default function PanelAnalista() {
     </main>
   );
 }
-
-

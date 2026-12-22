@@ -176,12 +176,12 @@ export default function Landing() {
       <header className="landing-nav">
         <a className="landing-brand" href="#inicio" aria-label="Centinela, inicio">
           <span className="landing-brand-mark">C</span>
-          <span>Centinela</span>
+          <span className="landing-brand-name">Centinela</span>
         </a>
 
         <nav className="landing-nav-actions" aria-label="Acceso">
           <button
-            className="landing-nav-link"
+            className="landing-button-secondary landing-nav-login"
             type="button"
             onClick={() => seleccionarModo('login')}
           >

@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from './supabaseClient';
-import Auth from './components/Auth';
+import Landing from './components/Landing';
 import FormularioReporte from './components/FormularioReporte';
 import PanelAnalista from './components/PanelAnalista';
 import './index.css';
@@ -97,66 +97,39 @@ export default function App() {
 
   if (cargando) {
     return (
-      <main className="auth-container">
-        <section className="card auth-card">
-          <div className="auth-brand">
-            <span className="auth-logo">C</span>
-            <span className="auth-overline">CENTRO DE OPERACIONES</span>
-          </div>
-
-          <h1 className="auth-heading">Centinela</h1>
-          <p className="muted">Iniciando entorno seguro...</p>
-          <div className="loading-indicator" aria-label="Cargando" />
-        </section>
+      <main className="container">
+        <p>Cargando Centinela...</p>
       </main>
     );
   }
 
   if (!session) {
-    return <Auth />;
+    return <Landing />;
   }
 
   return (
     <div className="app">
       <header className="header">
-        <div className="header-brand">
-          <span className="header-logo">C</span>
-          <div className="header-info">
-            <h1>Centinela</h1>
-            <p>Centro de operaciones de ciberseguridad</p>
-          </div>
+        <div>
+          <h1>Centinela</h1>
+          <p>
+            {perfil?.organismo || 'Organismo'} ·{' '}
+            {perfil?.rol === 'analista' ? 'Analista' : 'Reportante'}
+          </p>
         </div>
 
-        <div className="header-actions">
-          <div className="header-user">
-            <span className="status-dot" />
-            <div>
-              <strong>{perfil?.organismo || 'Organismo'}</strong>
-              <span>
-                {perfil?.rol === 'analista' ? 'Analista' : 'Reportante'}
-              </span>
-            </div>
-          </div>
-
-          <button className="btn btn-ghost" onClick={cerrarSesion}>
-            Cerrar sesión
-          </button>
-        </div>
+        <button className="btn" onClick={cerrarSesion}>
+          Cerrar sesión
+        </button>
       </header>
 
-      <main className="container">
-        {error && (
-          <div className="alerta error" role="alert">
-            {error}
-          </div>
-        )}
+      {error && <div className="alerta">{error}</div>}
 
-        {perfil?.rol === 'analista' ? (
-          <PanelAnalista />
-        ) : (
-          <FormularioReporte />
-        )}
-      </main>
+      {perfil?.rol === 'analista' ? (
+        <PanelAnalista />
+      ) : (
+        <FormularioReporte />
+      )}
     </div>
   );
 }

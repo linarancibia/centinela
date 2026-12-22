@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { supabase } from '../supabaseClient';
 
-export default function Auth() {
-  const [modo, setModo] = useState('login');
+export default function Auth({ modoInicial = 'login' }) {
+  const [modo, setModo] = useState(modoInicial);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [organismo, setOrganismo] = useState('');
@@ -64,7 +64,7 @@ export default function Auth() {
   }
 
   return (
-    <main className="auth-container">
+    <div className="auth-container">
       <section className="card auth-card">
         <div className="auth-brand">
           <div className="auth-logo">
@@ -198,6 +198,6 @@ export default function Auth() {
           </button>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

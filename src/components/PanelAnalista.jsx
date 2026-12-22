@@ -510,6 +510,59 @@ export default function PanelAnalista() {
     ...conteoPrioridades.map((item) => item.cantidad)
   );
 
+  const evolucionIncidentes = useMemo(() => {
+    const hoy = new Date();
+    const dias = [];
+
+    for (let i = 13; i >= 0; i--) {
+      const fecha = new Date(hoy);
+      fecha.setDate(hoy.getDate() - i);
+      fecha.setHours(0, 0, 0, 0);
+
+      const clave = [
+        fecha.getFullYear(),
+        String(fecha.getMonth() + 1).padStart(2, "0"),
+        String(fecha.getDate()).padStart(2, "0"),
+      ].join("-");
+
+      dias.push({
+        clave,
+        etiqueta: fecha.toLocaleDateString("es-AR", {
+          day: "2-digit",
+          month: "2-digit",
+        }),
+        cantidad: 0,
+      });
+    }
+
+    const conteos = new Map(
+      dias.map((dia) => [dia.clave, dia])
+    );
+
+    reportes.forEach((reporte) => {
+      if (!reporte.created_at) return;
+
+      const fecha = new Date(reporte.created_at);
+      if (Number.isNaN(fecha.getTime())) return;
+
+      const clave = [
+        fecha.getFullYear(),
+        String(fecha.getMonth() + 1).padStart(2, "0"),
+        String(fecha.getDate()).padStart(2, "0"),
+      ].join("-");
+
+      const dia = conteos.get(clave);
+      if (dia) dia.cantidad += 1;
+    });
+
+    return dias;
+  }, [reportes]);
+
+  const maxEvolucion = Math.max(
+    1,
+    ...evolucionIncidentes.map((dia) => dia.cantidad)
+  );
+
   // =====================================
   // EXPORTAR CSV
   // =====================================
@@ -835,6 +888,48 @@ export default function PanelAnalista() {
                       }}
                     />
                   </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </article>
+
+        <article className="card analista-chart-card analista-chart-evolucion">
+          <div className="analista-section-heading">
+            <div>
+              <h3>Evolución de incidentes</h3>
+              <p>Reportes registrados durante los últimos 14 días</p>
+            </div>
+
+            <span className="analista-chart-icon">↗</span>
+          </div>
+
+          {cargando ? (
+            <div className="analista-chart-skeleton" />
+          ) : (
+            <div
+              className="analista-evolucion"
+              role="img"
+              aria-label="Cantidad diaria de incidentes durante los últimos 14 días"
+            >
+              {evolucionIncidentes.map((dia) => (
+                <div
+                  className="analista-evolucion-dia"
+                  key={dia.clave}
+                  title={`${dia.etiqueta}: ${dia.cantidad} incidentes`}
+                >
+                  <strong>{dia.cantidad}</strong>
+
+                  <div className="analista-evolucion-track">
+                    <div
+                      className="analista-evolucion-bar"
+                      style={{
+                        height: `${(dia.cantidad / maxEvolucion) * 100}%`,
+                      }}
+                    />
+                  </div>
+
+                  <span>{dia.etiqueta}</span>
                 </div>
               ))}
             </div>

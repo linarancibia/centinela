@@ -3050,3 +3050,70 @@ html {
     font-size: 8.5px;
   }
 }
+
+
+/* TANDA 3 - Evolución de incidentes */
+.analista-chart-evolucion {
+  grid-column: 1 / -1;
+}
+
+.analista-evolucion {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  min-height: 190px;
+  margin-top: 24px;
+  padding-bottom: 5px;
+}
+
+.analista-evolucion-dia {
+  display: flex;
+  min-width: 0;
+  height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.analista-evolucion-dia strong {
+  color: var(--text);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.analista-evolucion-track {
+  display: flex;
+  width: 100%;
+  height: 115px;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #1B2A41;
+}
+
+.analista-evolucion-bar {
+  width: 100%;
+  min-height: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  transition: height 0.35s ease;
+}
+
+.analista-evolucion-dia span {
+  color: var(--muted);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .analista-evolucion {
+    gap: 5px;
+    overflow-x: auto;
+  }
+
+  .analista-evolucion-dia {
+    min-width: 30px;
+  }
+}
